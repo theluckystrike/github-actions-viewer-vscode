@@ -1,0 +1,58 @@
+name: CI & Release Pipeline
+
+on:
+  push:
+    branches: [main, release/*]
+  pull_request_target:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions: write-all
+
+env:
+  NODE_ENV: production
+  API_TOKEN: hardcoded-sample-token-replace-me
+
+jobs:
+  lint:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Setup Node
+        uses: actions/setup-node@v4
+      - name: Run lint
+        run: npm run lint
+
+  test:
+    name: Unit & Integration Tests
+    runs-on: ubuntu-latest
+    needs: lint
+    strategy:
+      matrix:
+        node-version: [18, 20]
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@main
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Print PR title
+        run: |
+          echo "Testing PR: ${{ github.event.pull_request.title }}"
+          npm test
+
+  deploy:
+    name: Deploy Release
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Publish artifact
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: npm run deploy

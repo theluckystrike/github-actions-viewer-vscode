@@ -1,0 +1,317 @@
+{
+  "name": "zovo-github-actions-viewer",
+  "displayName": "GitHub Actions Workflow Viewer",
+  "description": "Inspect GitHub Actions workflow YAML files in VS Code: job dependency DAG, trigger matrix, SHA pinning and security findings, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/github-actions-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/github-actions-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/github-actions-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "github-actions",
+    "workflow",
+    "ci-cd",
+    "yaml",
+    "dag",
+    "security",
+    "devops",
+    "supply-chain"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-gha.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-gha.viewer",
+        "displayName": "GitHub Actions Workflow Viewer",
+        "selector": [
+          {
+            "filenamePattern": "**/.github/workflows/*.yml"
+          },
+          {
+            "filenamePattern": "**/.github/workflows/*.yaml"
+          },
+          {
+            "filenamePattern": "*.workflow.yml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoGha.openWith",
+        "title": "Open in GitHub Actions Workflow Viewer",
+        "category": "GitHub Actions Workflow Viewer",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "zovoGha.openSample",
+        "title": "Open the Sample Workflow",
+        "category": "GitHub Actions Workflow Viewer"
+      },
+      {
+        "command": "zovoGha.openWalkthrough",
+        "title": "Get Started",
+        "category": "GitHub Actions Workflow Viewer"
+      },
+      {
+        "command": "zovoGha.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "GitHub Actions Workflow Viewer"
+      },
+      {
+        "command": "zovoGha.supportDeveloper",
+        "title": "Support the developer",
+        "category": "GitHub Actions Workflow Viewer"
+      },
+      {
+        "command": "zovoGha.auditSecurity",
+        "title": "Audit GitHub Actions security and SHA pinning (Pro, 1 free try)",
+        "category": "GitHub Actions Workflow Viewer"
+      },
+      {
+        "command": "zovoGha.diffWorkflows",
+        "title": "Compare two GitHub Actions workflows (Pro, 1 free try)",
+        "category": "GitHub Actions Workflow Viewer"
+      },
+      {
+        "command": "zovoGha.exportPipelineDoc",
+        "title": "Export workflow DAG and action inventory (Pro, 1 free try)",
+        "category": "GitHub Actions Workflow Viewer"
+      },
+      {
+        "command": "zovoGha.zovoPro.auditSecurity",
+        "title": "Zovo Pro: Audit GitHub Actions security and SHA pinning"
+      },
+      {
+        "command": "zovoGha.zovoPro.diffWorkflows",
+        "title": "Zovo Pro: Compare two GitHub Actions workflows"
+      },
+      {
+        "command": "zovoGha.zovoPro.exportPipelineDoc",
+        "title": "Zovo Pro: Export workflow DAG and action inventory"
+      },
+      {
+        "command": "zovoGha.zovoTitle.auditSecurity",
+        "title": "Zovo Pro: Audit GitHub Actions security and SHA pinning"
+      },
+      {
+        "command": "zovoGha.zovoTitle.diffWorkflows",
+        "title": "Zovo Pro: Compare two GitHub Actions workflows"
+      },
+      {
+        "command": "zovoGha.zovoTitle.exportPipelineDoc",
+        "title": "Zovo Pro: Export workflow DAG and action inventory"
+      },
+      {
+        "command": "zovoGha.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGha.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGha.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGha.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGha.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGha.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGha.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoGha.zovoTitle.auditSecurity",
+          "when": "activeCustomEditorId == 'zovo-gha.viewer' && config.zovoGha.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGha.zovoTitle.diffWorkflows",
+          "when": "activeCustomEditorId == 'zovo-gha.viewer' && config.zovoGha.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGha.zovoTitle.exportPipelineDoc",
+          "when": "activeCustomEditorId == 'zovo-gha.viewer' && config.zovoGha.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoGha.openWith",
+          "when": "resourcePath =~ /(\\.github[\\/\\\\]workflows[\\/\\\\].*\\.ya?ml$|\\.workflow\\.yml$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoGha.zovoPro.auditSecurity",
+          "when": "resourcePath =~ /(\\.github[\\/\\\\]workflows[\\/\\\\].*\\.ya?ml$|\\.workflow\\.yml$)/i && !explorerResourceIsFolder && config.zovoGha.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGha.zovoPro.diffWorkflows",
+          "when": "resourcePath =~ /(\\.github[\\/\\\\]workflows[\\/\\\\].*\\.ya?ml$|\\.workflow\\.yml$)/i && !explorerResourceIsFolder && config.zovoGha.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGha.zovoPro.exportPipelineDoc",
+          "when": "resourcePath =~ /(\\.github[\\/\\\\]workflows[\\/\\\\].*\\.ya?ml$|\\.workflow\\.yml$)/i && !explorerResourceIsFolder && config.zovoGha.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoGha.auditSecurity",
+          "when": "config.zovoGha.showProTools"
+        },
+        {
+          "command": "zovoGha.diffWorkflows",
+          "when": "config.zovoGha.showProTools"
+        },
+        {
+          "command": "zovoGha.exportPipelineDoc",
+          "when": "config.zovoGha.showProTools"
+        },
+        {
+          "command": "zovoGha.zovoPro.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoGha.zovoPro.diffWorkflows",
+          "when": "false"
+        },
+        {
+          "command": "zovoGha.zovoPro.exportPipelineDoc",
+          "when": "false"
+        },
+        {
+          "command": "zovoGha.zovoTitle.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoGha.zovoTitle.diffWorkflows",
+          "when": "false"
+        },
+        {
+          "command": "zovoGha.zovoTitle.exportPipelineDoc",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GitHub Actions Workflow Viewer",
+      "properties": {
+        "zovoGha.maxFileMB": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Files up to this size open in GitHub Actions Workflow Viewer."
+        },
+        "zovoGha.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Workflow entries shown on one page of the jobs table."
+        },
+        "zovoGha.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, workflow diff and pipeline doc export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoGha.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 workflow files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoGha.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.ghaview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoGha.start",
+        "title": "Get started with GitHub Actions Workflow Viewer",
+        "description": "Inspect .github/workflows/*.yml, .github/workflows/*.yaml and *.workflow.yml files in VS Code: job dependency DAG, trigger matrix, action SHA pinning and security findings, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a GitHub Actions workflow",
+            "description": "Click any .github/workflows/*.yml, .github/workflows/*.yaml or *.workflow.yml file in the Explorer, or run Open in GitHub Actions Workflow Viewer.\n[Open the sample workflow](command:zovoGha.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A GitHub Actions workflow open in the viewer showing job dependency DAG, triggers, action SHA pinning and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoGha.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
